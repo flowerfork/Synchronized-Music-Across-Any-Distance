@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Distance Doesn't Matter ✨ Cosmic Connection</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <div class="galaxy-bg"></div>
+        <div class="stars-container" id="landing-stars"></div>
+        
+        <div class="landing-content">
+            <h1 class="title-glow">
+                <span class="title-line">Synchronized Music </span>
+                <span class="title-line highlight">Across Any Distance</span>
+            </h1>
+            
+            <p class="subtitle">Two souls, one cosmos, infinite connection</p>
+            
+            <div class="twin-stars-preview">
+                <div class="star-preview gold"></div>
+                <div class="star-connector"></div>
+                <div class="star-preview silver"></div>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="create-room-btn" class="cosmic-button primary">
+                    <span class="button-glow"></span>
+                    <span class="button-text">Create a Portal</span>
+                    <span class="button-star">✨</span>
+                </button>
+                
+                <button id="join-room-btn" class="cosmic-button secondary">
+                    <span class="button-glow"></span>
+                    <span class="button-text">Join a Portal</span>
+                    <span class="button-star">🌙</span>
+                </button>
+            </div>
+            
+            <div class="cosmic-quote">
+                <p>"We are all made of stardust, but tonight we're made of each other"</p>
+            </div>
+        </div>
+        
+        <!-- Room Creation Modal -->
+        <div id="create-room-modal" class="modal">
+            <div class="modal-content cosmic-modal">
+                <h2>Create Your Portal</h2>
+                <p>Generate a cosmic code to share with your star</p>
+                
+                <div class="name-input">
+                    <label>Your Cosmic Name</label>
+                    <input type="text" id="creator-name" placeholder="e.g., Stardust Explorer" maxlength="20">
+                </div>
+                
+                <div class="room-code-display" id="generated-code">
+                    <span class="code-label">Portal Code:</span>
+                    <span class="code-value" id="room-code-value">••••••</span>
+                    <button class="copy-code" onclick="copyRoomCode()">📋</button>
+                </div>
+                
+                <button id="create-confirm" class="cosmic-button primary">Open Portal</button>
+                <button class="cosmic-button secondary close-modal">Cancel</button>
+            </div>
+        </div>
+        
+        <!-- Join Room Modal -->
+        <div id="join-room-modal" class="modal">
+            <div class="modal-content cosmic-modal">
+                <h2>Find Their Star</h2>
+                <p>Enter the cosmic code they shared</p>
+                
+                <div class="name-input">
+                    <label>Your Cosmic Name</label>
+                    <input type="text" id="joiner-name" placeholder="e.g., Moon Wanderer" maxlength="20">
+                </div>
+                
+                <div class="room-code-input">
+                    <label>Portal Code</label>
+                    <input type="text" id="room-code-input" placeholder="e.g., STAR42" maxlength="6" class="code-input">
+                </div>
+                
+                <button id="join-confirm" class="cosmic-button primary">Enter Portal</button>
+                <button class="cosmic-button secondary close-modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Room Page -->
+    <div id="room-page" class="page">
+        <canvas id="galaxy-canvas"></canvas>
+        <div class="stars-overlay" id="room-stars"></div>
+        
+        <!-- Header -->
+        <div class="room-header">
+            <div class="portal-info">
+                <span class="portal-code" id="display-room-code">STAR42</span>
+                <span class="connection-status" id="connection-status">
+                    <span class="status-dot"></span>
+                    Connecting to cosmos...
+                </span>
+            </div>
+            
+            <div class="user-profiles">
+                <div class="user-profile" id="user1-profile">
+                    <div class="user-star gold"></div>
+                    <span class="user-name" id="user1-name">You</span>
+                </div>
+                <div class="user-profile" id="user2-profile">
+                    <div class="user-star silver"></div>
+                    <span class="user-name" id="user2-name">Waiting...</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Left Side - Galaxy View -->
+            <div class="galaxy-view">
+                <!-- Twin Stars -->
+                <div class="twin-stars-container" id="twin-stars">
+                    <div class="star-wrapper gold" id="star-user1">
+                        <div class="star-core"></div>
+                        <div class="star-glow"></div>
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <div class="star-wrapper silver" id="star-user2">
+                        <div class="star-core"></div>
+                        <div class="star-glow"></div>
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <div class="orbit-path" id="orbit-path"></div>
+                </div>
+                
+                <!-- Distance Meter -->
+                <div class="distance-meter-container" id="distance-meter">
+                    <div class="distance-ring">
+                        <svg viewBox="0 0 200 200">
+                            <defs>
+                                <linearGradient id="cosmicGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffd700" />
+                                    <stop offset="50%" stop-color="#ff69b4" />
+                                    <stop offset="100%" stop-color="#8a2be2" />
+                                </linearGradient>
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="3.5" result="coloredBlur"/>
+                                    <feMerge>
+                                        <feMergeNode in="coloredBlur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            
+                            <!-- Background ring -->
+                            <circle cx="100" cy="100" r="80" stroke="rgba(255,255,255,0.1)" fill="none" stroke-width="2"/>
+                            
+                            <!-- Progress ring -->
+                            <circle id="distance-progress" cx="100" cy="100" r="80" stroke="url(#cosmicGradient)" 
+                                    fill="none" stroke-width="4" stroke-dasharray="0 502" stroke-linecap="round" 
+                                    transform="rotate(-90 100 100)"/>
+                            
+                            <!-- Central text -->
+                            <text x="100" y="100" text-anchor="middle" dominant-baseline="middle" filter="url(#glow)">
+                                <tspan id="distance-value" font-size="24" fill="white">0</tspan>
+                                <tspan font-size="12" fill="#aaa" dy="20">km apart</tspan>
+                            </text>
+                        </svg>
+                    </div>
+                    
+                    <div class="distance-context" id="distance-context">
+                        <div class="context-card">
+                            <span class="context-icon">⏱️</span>
+                            <span class="context-value" id="light-seconds">0s</span>
+                            <span class="context-label">light travel</span>
+                        </div>
+                        <div class="context-card">
+                            <span class="context-icon">🌓</span>
+                            <span class="context-value" id="moon-phases">0</span>
+                            <span class="context-label">moon phases apart</span>
+                        </div>
+                        <div class="context-card">
+                            <span class="context-icon">🎵</span>
+                            <span class="context-value" id="songs-distance">0</span>
+                            <span class="context-label">songs to meet</span>
+                        </div>
+                    </div>
+                    
+                    <div class="distance-poetry" id="distance-poetry">
+                        Two souls, one universe
+                    </div>
+                </div>
+                
+                <!-- Moon Animation -->
+                <div class="moon-container" id="moon-animation">
+                    <div class="moon moon-new" id="moon">
+                        <div class="moon-crater"></div>
+                        <div class="moon-glow"></div>
+                    </div>
+                    <div class="moon-orbit" id="moon-orbit"></div>
+                    <div class="moon-text" id="moon-text">
+                        You're both listening under the same moon 🌙
+                    </div>
+                </div>
+                
+                <!-- Constellation Map -->
+                <div class="constellation-container" id="constellation-map">
+                    <h3 class="constellation-title">Your Shared Universe</h3>
+                    <canvas id="constellation-canvas" width="400" height="200"></canvas>
+                    <div class="constellation-legend">
+                        <span class="legend-item"><span class="legend-dot first-song"></span>First song</span>
+                        <span class="legend-item"><span class="legend-dot"></span>Most played</span>
+                        <span class="legend-item"><span class="legend-line"></span>Connected</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Side - Chat -->
+            <div class="chat-view">
+                <div class="chat-header">
+                    <h3>Cosmic Messages</h3>
+                    <span class="chat-status" id="chat-status">✨ Connected</span>
+                </div>
+                
+                <div class="messages-container" id="messages-container">
+                    <!-- Messages will appear here -->
+                    <div class="message-welcome">
+                        <div class="welcome-star">✨</div>
+                        <p>Send your first message across the cosmos</p>
+                    </div>
+                </div>
+                
+                <div class="typing-indicator" id="typing-indicator"></div>
+                
+                <div class="message-input-area">
+                    <div class="quick-actions">
+                        <button class="action-btn" onclick="openSongPicker()" title="Share a song">
+                            <span class="action-icon">🎵</span>
+                        </button>
+                        <button class="action-btn" onclick="startVoiceRecording()" title="Send voice message">
+                            <span class="action-icon">🎤</span>
+                        </button>
+                        <button class="action-btn" onclick="shareLocation()" title="Share location">
+                            <span class="action-icon">📍</span>
+                        </button>
+                        <button class="action-btn" onclick="toggleMidnightMode()" title="Toggle midnight mode">
+                            <span class="action-icon">🌙</span>
+                        </button>
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <input type="text" id="message-input" placeholder="Type your message... it will fly like a shooting star ✨" autocomplete="off">
+                        <button id="send-button" class="send-btn" disabled>
+                            <span class="send-icon">🚀</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Music Player Bar -->
+        <div class="music-player-bar" id="music-player">
+            <div class="player-controls">
+                <button class="control-btn" id="prev-song" onclick="previousSong()">⏮️</button>
+                <button class="control-btn play-pause" id="play-pause" onclick="togglePlayback()">
+                    <span class="play-icon">▶️</span>
+                    <span class="pause-icon hidden">⏸️</span>
+                </button>
+                <button class="control-btn" id="next-song" onclick="nextSong()">⏭️</button>
+            </div>
+            
+            <div class="song-info">
+                <div class="song-title" id="current-song-title">No song playing</div>
+                <div class="song-artist" id="current-song-artist">Select a song to begin</div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress" id="song-progress" style="width: 0%"></div>
+            </div>
+            
+            <div class="volume-control">
+                <button class="volume-btn" onclick="toggleMute()">🔊</button>
+                <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.7">
+            </div>
+            
+            <button class="songs-btn" onclick="openPlaylist()">🎵 Playlist</button>
+        </div>
+        
+        <!-- Playlist Modal -->
+        <div id="playlist-modal" class="modal">
+            <div class="modal-content cosmic-modal playlist-modal">
+                <h2>Cosmic Playlist</h2>
+                
+                <div class="playlist-categories">
+                    <button class="category-btn active" data-category="all">All</button>
+                    <button class="category-btn" data-category="indie">Soft Indie</button>
+                    <button class="category-btn" data-category="lofi">Romantic Lo-Fi</button>
+                    <button class="category-btn" data-category="rnb">Late Night R&B</button>
+                    <button class="category-btn" data-category="dream">Dream Pop</button>
+                    <button class="category-btn" data-category="ambient">Ambient</button>
+                </div>
+                
+                <div class="playlist-songs" id="playlist-songs">
+                    <!-- Songs will be populated here -->
+                </div>
+
+                <div class="song-import-box">
+                    <textarea id="bulk-song-urls" placeholder="Paste YouTube URLs (one per line)"></textarea>
+                    <button class="cosmic-button primary" onclick="importSongsFromUrls()">Import URLs</button>
+                </div>
+                
+                <button class="cosmic-button secondary close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Voice Recording Modal -->
+    <div id="voice-modal" class="modal">
+        <div class="modal-content cosmic-modal">
+            <h2>Record Voice Message</h2>
+            
+            <div class="voice-recorder">
+                <div class="voice-waveform" id="voice-waveform">
+                    <!-- Waveform bars will appear here -->
+                </div>
+                
+                <div class="recording-time" id="recording-time">0:00</div>
+                
+                <div class="recording-controls">
+                    <button id="start-recording" class="cosmic-button primary">🎤 Start</button>
+                    <button id="stop-recording" class="cosmic-button secondary" disabled>⏹️ Stop</button>
+                    <button id="send-recording" class="cosmic-button primary" disabled>🚀 Send</button>
+                </div>
+            </div>
+            
+            <button class="cosmic-button secondary close-modal">Cancel</button>
+        </div>
+    </div>
+    
+    <!-- Song Picker Modal -->
+    <div id="song-picker-modal" class="modal">
+        <div class="modal-content cosmic-modal">
+            <h2>Share a Song</h2>
+            
+            <div class="song-search">
+                <input type="text" id="song-search" placeholder="Search for a song...">
+            </div>
+            
+            <div class="search-results" id="search-results">
+                <!-- Search results will appear here -->
+            </div>
+            
+            <button class="cosmic-button secondary close-modal">Cancel</button>
+        </div>
+    </div>
+    
+    <div id="youtube-player" style="width:0;height:0;overflow:hidden;"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+    <script src="stars.js"></script>
+    <script src="chat.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
